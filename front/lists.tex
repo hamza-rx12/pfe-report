@@ -1,0 +1,31 @@
+% =============================================================================
+%  Tables of contents, figures, tables, acronyms, and outstanding TODOs.
+%
+%  These lists are single-spaced: the school's 1.5 line-spacing rule applies to
+%  body paragraphs, not to reference lists, where 1.5 just looks loose.
+% =============================================================================
+
+\begingroup
+\singlespacing
+\setlength{\parskip}{0pt}
+
+\tableofcontents
+\cleardoublepage
+
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\cleardoublepage
+
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\cleardoublepage
+
+\printglossary[type=\acronymtype,title={List of Acronyms}]
+\cleardoublepage
+
+\endgroup
+
+% List of outstanding TODOs --- drives daily work. Remove this block before
+% final submission (or delete all TODO commands so the list comes out empty).
+\listoftodos[Outstanding TODOs]
+\cleardoublepage

@@ -1,0 +1,88 @@
+% =============================================================================
+%  Package set — XeLaTeX
+% =============================================================================
+
+% ---- Fonts & languages ------------------------------------------------------
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}              % free Times Roman equivalent, full Unicode
+\usepackage[english,french,main=english]{babel}
+\usepackage{csquotes}
+
+% ---- Page geometry — school rule: 16 cm line width --------------------------
+\usepackage[a4paper,
+            textwidth=16cm,
+            top=2.5cm,
+            bottom=2.5cm,
+            headheight=15pt,
+            marginparwidth=2.5cm,
+            marginparsep=3mm,
+            heightrounded]{geometry}
+
+% ---- Line spacing — school rule: 1.5 ---------------------------------------
+\usepackage{setspace}
+\onehalfspacing
+
+% ---- Justification ----------------------------------------------------------
+\usepackage{ragged2e}
+
+% ---- Graphics, colors, captions --------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{assets/figures/}{assets/diagrams/}{assets/logos/}}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+% ---- Tables -----------------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{tabularray}
+
+% ---- Math (rarely needed but harmless) -------------------------------------
+\usepackage{amsmath,amssymb}
+
+% ---- Lists ------------------------------------------------------------------
+\usepackage{enumitem}
+
+% ---- Code listings (requires -shell-escape + pygments) ---------------------
+\usepackage{minted}
+\setminted{
+  fontsize=\small,
+  frame=lines,
+  framesep=2mm,
+  breaklines=true,
+  tabsize=2,
+}
+
+% ---- Diagrams ---------------------------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,fit,calc}
+\usepackage{pgfgantt}
+
+% ---- Hyperlinks & smart cross-refs -----------------------------------------
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% ---- Bibliography (school rule: numeric [n], cited order) ------------------
+\usepackage[backend=biber,
+            style=numeric-comp,
+            sorting=none,
+            giveninits=true,
+            url=true,
+            doi=true]{biblatex}
+
+% ---- Acronyms / glossary ----------------------------------------------------
+\usepackage[acronym,toc,nopostdot,nonumberlist]{glossaries}
+\makeglossaries
+
+% ---- Headers / footers ------------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- TODOs ------------------------------------------------------------------
+\usepackage[colorinlistoftodos,prependcaption,textsize=footnotesize]{todonotes}
+
+% ---- Chapter heading style --------------------------------------------------
+\usepackage{titlesec}

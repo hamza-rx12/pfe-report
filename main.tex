@@ -1,0 +1,53 @@
+% =============================================================================
+%  PFE Report — main entry point
+%  Compile with: make pdf   (runs xelatex inside docker)
+% =============================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---- Preamble ---------------------------------------------------------------
+\input{preamble/packages}
+\input{preamble/style}
+\input{preamble/todos}
+\input{preamble/acronyms}
+\input{metadata}
+
+\addbibresource{refs/references.bib}
+
+% Uncomment to recompile a single chapter (much faster during heavy edits):
+% \includeonly{chapters/04_design}
+
+\begin{document}
+
+% ---- Front matter -----------------------------------------------------------
+\pagenumbering{Roman}
+\input{front/titlepage}
+\cleardoublepage
+\input{front/dedication}
+\cleardoublepage
+\input{front/acknowledgments}
+\cleardoublepage
+\input{front/abstract_en}
+\cleardoublepage
+\input{front/abstract_fr}
+\cleardoublepage
+\input{front/lists}
+
+% ---- Main matter ------------------------------------------------------------
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\include{chapters/00_introduction}
+\include{chapters/01_company}
+\include{chapters/02_project}
+\include{chapters/03_state_of_art}
+\include{chapters/04_design}
+\include{chapters/05_implementation}
+\include{chapters/06_results}
+\include{chapters/07_conclusion}
+
+% ---- Back matter ------------------------------------------------------------
+\include{back/annexes}
+\include{back/bibliography}
+
+\end{document}

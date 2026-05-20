@@ -1,0 +1,38 @@
+\chapter{Project Description}
+\label{ch:project}
+
+\section{Context}
+\twrite{Why this project, why now. The shift toward LLM-driven browser automation, the gap between demos and production-grade systems (reliability, cost, observability, reproducibility). Position brag in that gap. 2 paragraphs.}
+
+\section{Problem Statement}
+\twrite{The specific problem the project solves: an LLM-driven agent that can drive a real browser on tasks expressed in natural language, while remaining (i) deterministic on known workflows via replay, (ii) explainable via persisted traces, (iii) bounded in tokens and wall-clock, (iv) observable across multiple deployed instances. 1--2 paragraphs.}
+
+\section{Objectives}
+The project pursues the following measurable objectives:
+
+\begin{itemize}[leftmargin=*]
+  \item \twrite{Objective 1 --- e.g. ``Expose an A2A-compliant agent endpoint serving an \texttt{AgentCard} and JSON-RPC task submission.''}
+  \item \twrite{Objective 2 --- e.g. ``Implement a tool-using agent loop with hard budgets on iterations, input tokens, and wall-clock.''}
+  \item \twrite{Objective 3 --- e.g. ``Capture per-domain skills (DSM) authored by the agent and replay them deterministically on subsequent requests.''}
+  \item \twrite{Objective 4 --- e.g. ``Provide an observability and control-plane UI for live tasks, request history, skill catalogue, and instance health.''}
+  \item \twrite{Objective 5 --- e.g. ``Package the system as three container images deployable to Kubernetes with idempotent migrations.''}
+\end{itemize}
+
+\section{Specifications (Cahier des Charges)}
+
+\subsection{Functional Requirements}
+\twrite{Bullet list of functional requirements derived from the objectives: accept A2A tasks, route to agent or replay path, persist traces, expose admin endpoints, propose skills via \texttt{propose\_skill}, etc.}
+
+\subsection{Non-functional Requirements}
+\twrite{Throughput, latency, token budget, horizontal scalability, security (bearer auth on admin), reproducibility (deterministic replay), observability (SSE timeline, JSON logs).}
+
+\subsection{Constraints}
+\twrite{Constraints: must run on commodity hardware, LLM provider = Anthropic, browser = Playwright Chromium, runtime = Python 3.x, deployment target = Kubernetes.}
+
+\section{Methodology}
+\twrite{Iterative/phased delivery. Phases 0--4 covered the agent skeleton through observability and deployment. DSM stages A--D added the skill manifest system. Cross-ref Chapter \cref{ch:design} for the phase content and \cref{sec:planning} for the timeline. Mention tooling: uv workspace, ruff, import-linter, Atlas for migrations, docker-compose for local dev.}
+
+\section{Planning}
+\label{sec:planning}
+\twrite{Brief narrative of how time was allocated across phases.}
+\tfig{Gantt chart of project phases using \texttt{pgfgantt}. Cover phases 0--4 and DSM A--D against weeks of the internship.}

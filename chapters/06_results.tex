@@ -1,0 +1,37 @@
+\chapter{Results and Analysis}
+\label{ch:results}
+
+\section{Delivered Solution}
+\twrite{Recap what shipped, phase by phase: Phase 0 (A2A skeleton, echo skill, JSON logs), Phase 1 (browser pool, AX-tree snapshots), Phase 2 (agent path with budgets + prompt caching), Phase 3 (initial replay, superseded by DSM), Phase 4 (SSE events, bearer auth, browser rotation, trace persistence, Dockerfile). DSM A--D (schema + storage + CLI, replay v2 + intent routing + derived inputs, agent-authored skills via \texttt{propose\_skill}, cutover and export/import). Tie each phase back to an objective from \cref{ch:project}.}
+
+\section{Quantitative Results}
+
+\subsection{Agent vs Replay Path}
+\twrite{Compare the two paths on the same set of tasks per domain.}
+\tdata{Average input tokens per request --- agent path vs replay path.}
+\tdata{Average output tokens per request --- agent path vs replay path.}
+\tdata{p50 / p95 latency per path.}
+\tdata{Success rate per path on the benchmark domains (e.g. crates.io, github).}
+\tfig{Bar or line chart: tokens and latency, agent vs replay, per domain.}
+
+\subsection{Budget Adherence}
+\tdata{Distribution of agent runs by iteration count vs the \texttt{MAX\_ITERATIONS} cap.}
+\tdata{Wall-clock distribution vs the deadline.}
+\tfig{Histogram of iteration counts.}
+
+\subsection{Browser Pool}
+\tdata{Browser rotations per N requests; memory profile before / after rotation.}
+\tfig{Time-series plot of browser memory across rotations.}
+
+\section{Qualitative Results}
+\twrite{What the system enabled that wasn't possible before. Operator experience via brag-ui: live SSE timeline, ability to disable a bad skill in one click, multi-instance visibility. Developer experience: deterministic replay simplifies regression testing.}
+
+\section{Comparison to Objectives}
+\twrite{Objective-by-objective table mapping target to delivered. Use \texttt{tabularray} for a clean look. Acknowledge any objective only partially met.}
+\tdata{Fill the table with the actual objective $\rightarrow$ status mapping.}
+
+\section{Limitations}
+\twrite{Known limitations to be honest about: DSM coverage is bounded by what the agent has explored; deterministic replay tolerates only limited DOM drift; the system assumes Anthropic as the LLM provider (no abstraction layer yet); no multi-tenant isolation in the current admin surface.}
+
+\section{Improvements and Future Work}
+\twrite{Concrete next steps: provider abstraction; richer drift-tolerance heuristics in replay; per-tenant quotas; OpenTelemetry export for cross-tool correlation; broader benchmark suite.}

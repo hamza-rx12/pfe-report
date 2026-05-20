@@ -1,0 +1,62 @@
+\chapter{Implementation}
+\label{ch:impl}
+
+This chapter walks through the codebase package by package, calling out the
+key implementation decisions, the libraries chosen, and the trade-offs.
+
+\section{Tooling and Conventions}
+\twrite{Python toolchain: \texttt{uv} for dependency and workspace management, \texttt{ruff} for lint and format, \texttt{import-linter} for layered architecture enforcement, \texttt{pytest} for tests. Configuration baseline (\texttt{pyproject.toml}, \texttt{.importlinter}). 1--2 paragraphs.}
+\tref{uv documentation (Astral).}
+\tref{ruff documentation.}
+\tref{import-linter documentation.}
+
+\section{brag-core}
+\twrite{Shared library: configuration (env-driven \texttt{BRAG\_*} settings via Pydantic Settings), observability (structured logs, trace context propagation), memory (DSM schema + store), queue/events (JetStream client wrapper). Highlight the dsm/schema and dsm/store modules.}
+\tref{Pydantic / Pydantic Settings documentation.}
+
+\section{brag-api}
+\twrite{ASGI application: A2A endpoints (AgentCard, JSON-RPC task methods, SSE stream), admin endpoints (instances, requests, skills CRUD, import/export), \texttt{/healthz}. Bearer-auth middleware on \texttt{/admin/*}. No browser dependency --- the api stays lean and stateless.}
+\tref{FastAPI / Starlette / uvicorn documentation (pick the one actually used).}
+
+\section{brag-worker}
+\twrite{Hot loop: JetStream consumer, browser pool (Playwright Chromium) with rotation by request count and age, agent loop (LLM client + tool dispatcher), DSM derive/proposal/io. Bounded concurrency per worker. Trace persistence after each request.}
+\tref{Playwright Python documentation.}
+\tref{Anthropic Python SDK documentation.}
+\tref{NATS JetStream Python client documentation.}
+
+\section{brag-cli}
+\twrite{Dev-only all-in-one launcher \texttt{brag} that spawns api + worker for local iteration. \texttt{brag-skills} CLI for the DSM catalogue --- list, inspect, export, import, disable. The DB is the source of truth; JSON manifests are exchange artifacts.}
+
+\section{brag-migrator}
+\twrite{Atlas wrapper container --- a Dockerfile only, no Python code. Atlas applies the migrations against \texttt{DATABASE\_URL}. Run as a Helm pre-install / pre-upgrade hook in Kubernetes; equivalent of the docker-compose \texttt{depends\_on} ordering locally.}
+\tref{Atlas (ariga/atlas) documentation.}
+
+\section{brag-ui}
+\subsection{Stack}
+\twrite{SvelteKit 2 + Svelte 5 (runes), Tailwind v4 with a locked design-system token set, LayerChart for charts, Zod for response validation, sveltekit-superforms for the task submission form. No shadcn-svelte / Skeleton / Bits-UI --- the surface is small and the design language is intentionally hand-rolled.}
+\tref{Svelte 5 runes documentation.}
+\tref{Zod v4 documentation.}
+\tref{sveltekit-superforms documentation.}
+
+\subsection{Pages and Data Flow}
+\twrite{Server \texttt{load} does the first paint. Cheap refresh: client \texttt{setInterval} + \texttt{invalidate(...)} keys. SSE proxied through the SvelteKit server so the bearer token never crosses the browser boundary.}
+\tfig{Screenshot: \texttt{/send} page showing the live SSE timeline of a running task.}
+\tfig{Screenshot: \texttt{/skills} catalogue with detail view.}
+\tfig{Screenshot: \texttt{/requests/[id]} trace detail (agent steps or replay).}
+\tfig{Screenshot: dashboard with volume + latency charts.}
+
+\section{Operations}
+\twrite{JSON logs with trace correlation, browser rotation policy (after \texttt{BRAG\_BROWSER\_RESTART\_AFTER\_REQUESTS} or \texttt{\_MINUTES}), per-request budgets (\texttt{MAX\_ITERATIONS}, \texttt{MAX\_INPUT\_TOKENS}, \texttt{MAX\_WALL\_CLOCK\_SECONDS}).}
+
+\section{Testing}
+\twrite{Unit tests in each package. Integration tests against real Postgres + NATS (local docker-compose). End-to-end tests for the UI via Playwright.}
+\tref{pytest documentation.}
+\tref{Playwright test runner documentation (for the UI e2e).}
+
+\section{Challenges and Solutions}
+\twrite{Document at least 3 non-trivial problems and how they were resolved. Candidate problems:
+(1) token budgeting under iterative tool loops with prompt caching;
+(2) AX-tree noise filtering for token efficiency without losing actionable nodes;
+(3) deterministic replay under DOM drift (skill versioning, supersession);
+(4) migration ordering in Kubernetes via the pre-install hook;
+(5) SSE through a SvelteKit server proxy without buffering. Pick the 3--5 most representative.}

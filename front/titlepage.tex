@@ -1,0 +1,90 @@
+% =============================================================================
+%  Title page — layout follows the school's official model (modele_pfe.docx).
+%  English throughout, except where French is the recognized institutional form
+%  (degree title, university proper nouns).
+%
+%  Required logos in assets/logos/:
+%    - school.png   (ENSAH logo, left)
+%    - uae.png      (Universit\'e Abdelmalek Essa\^adi logo, right)
+% =============================================================================
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+% ---- Top band: ENSAH logo | university text | UAE logo --------------------
+\noindent
+\begin{minipage}[c]{0.22\textwidth}
+  \centering
+  \IfFileExists{assets/logos/school.png}{%
+    \includegraphics[height=2.3cm,width=\linewidth,keepaspectratio]{assets/logos/school.png}%
+  }{%
+    \fbox{\parbox{2.5cm}{\centering\footnotesize [ENSAH]}}%
+  }
+\end{minipage}\hfill
+\begin{minipage}[c]{0.50\textwidth}
+  \centering
+  Universit\'e Abdelmalek Essa\^adi\\
+  \'Ecole Nationale des Sciences Appliqu\'ees\\
+  Al Hoceima
+\end{minipage}\hfill
+\begin{minipage}[c]{0.22\textwidth}
+  \centering
+  \IfFileExists{assets/logos/uae.png}{%
+    \includegraphics[height=2.3cm,width=\linewidth,keepaspectratio]{assets/logos/uae.png}%
+  }{%
+    \fbox{\parbox{2.5cm}{\centering\footnotesize [UAE logo]\\\texttt{uae.png}}}%
+  }
+\end{minipage}
+
+\vspace{0.8cm}
+\hfill Order number: \hspace{2cm}\null
+
+\vfill
+
+% ---- Title block -----------------------------------------------------------
+\begin{center}
+{\Huge\bfseries PROJET DE FIN D'\'ETUDES\par}
+
+\vspace{0.8cm}
+{\large In partial fulfillment of the requirements for the degree of\par}
+\vspace{0.2em}
+{\large\bfseries Ing\'enieur d'\'Etat\par}
+
+\vspace{0.5em}
+{\bfseries Specialty: \reportfiliere\par}
+
+\vspace{0.9cm}
+{\large\itshape \reporttitle\par}
+
+\vspace{0.9cm}
+{\bfseries Submitted by\par}
+\vspace{0.2em}
+\reportauthor
+
+\vspace{0.7em}
+{\bfseries Supervised by\par}
+\vspace{0.2em}
+\reportsupervisoracademic{} (\reportschoolshort)\\
+\reportsupervisorcompany{} (\reportcompany)
+\end{center}
+
+\vfill
+
+% ---- Defense + jury --------------------------------------------------------
+\noindent\textbf{Defended on} \textit{\reportdefensedate} \textbf{before the jury:}
+
+\begin{flushright}
+\begin{minipage}{0.55\textwidth}
+\begin{itemize}[leftmargin=*,label=\textbullet,topsep=0.2em,itemsep=0.1em]
+\reportjury
+\end{itemize}
+\end{minipage}
+\end{flushright}
+
+\vfill
+
+\begin{center}
+\textbf{Academic Year \reportacademicyear}
+\end{center}
+
+\end{titlepage}

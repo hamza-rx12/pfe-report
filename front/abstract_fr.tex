@@ -1,0 +1,45 @@
+\unnumberedchapter{Résumé}
+
+\begin{otherlanguage}{french}
+
+L'automatisation robotisée des processus (RPA) est largement
+déployée dans les systèmes d'information d'entreprise pour
+automatiser des tâches répétitives sur les applications web et
+desktop. Chez Orange, un parc UiPath orchestre aujourd'hui plus
+de cinquante processus métier, mais présente des limites
+structurelles : chaque robot est lié à une machine physique
+spécifique disposant d'une certification dédiée, le coût
+d'infrastructure croît linéairement avec la charge, et les
+sélecteurs sont fragiles face aux évolutions d'interface.
+
+Ce travail, réalisé au sein de \textbf{Neo Tech IT}, présente la
+\textbf{couche applicative} (App Layer) d'une migration en trois
+couches remplaçant la pile UiPath par des agents IA autonomes.
+La couche applicative est un agent navigateur conteneurisé et
+scalable horizontalement, qui pilote un navigateur réel à
+travers l'arbre d'accessibilité de Playwright, percevant les
+pages par leur structure sémantique plutôt que par des
+sélecteurs positionnels. L'agent opère selon deux chemins
+d'exécution : une boucle d'outils pilotée par un grand modèle de
+langage (LLM) pour les flux inconnus, et un moteur de rejeu
+déterministe alimenté par des manifestes de compétences de
+domaine (DSM) rédigés par l'agent lui-même pour les flux connus.
+Ce découplage divise par cinq à dix le coût des flux récurrents
+tout en gardant le système adaptatif aux dérives d'interface.
+
+L'implémentation comprend un backend Python (Starlette,
+\texttt{asyncpg}, NATS JetStream) exposant une surface conforme
+au protocole Agent-to-Agent (A2A), une console d'exploitation
+développée avec SvelteKit, et trois images conteneurisées prêtes
+pour Kubernetes. Le prototype est fonctionnel de bout en bout
+sur des cibles réelles, avec une journalisation structurée, une
+auto-réparation des compétences après trois échecs, et un
+registre de la flotte de workers.
+
+\vspace{1em}
+\noindent\textbf{Mots-clés :} agent navigateur, modèles de
+langage, migration RPA, UiPath, manifeste de compétences de
+domaine, protocole A2A, Playwright, arbre d'accessibilité,
+Python, SvelteKit, Kubernetes.
+
+\end{otherlanguage}

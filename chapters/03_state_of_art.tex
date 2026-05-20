@@ -1,0 +1,44 @@
+\chapter{State of the Art}
+\label{ch:soa}
+
+This chapter positions brag in the landscape of browser automation, LLM-driven
+agents, agent skill learning, agent-to-agent communication, and agent
+observability. Each section reviews the dominant approaches and tools, then the
+final section explains where brag sits.
+
+\section{Browser Automation}
+Modern browser automation has converged on toolchains that expose the page
+both as a DOM and as an accessibility tree, the latter being structurally
+flatter and semantically richer for downstream consumers. Playwright~\cite{playwright}
+in particular makes the accessibility snapshot a first-class API, which is
+the property brag relies on for token-efficient navigation.
+\twrite{Expand to 2--3 paragraphs: cover the three eras --- headless browsers (PhantomJS); Selenium and the WebDriver protocol as the de-facto cross-browser standard; modern toolchains (Puppeteer, Playwright) with AX-tree introspection. Argue why AX-tree beats raw DOM for LLM consumption (token efficiency, semantic stability under DOM churn).}
+\tref{Selenium / WebDriver W3C specification.}
+\tref{Puppeteer documentation.}
+
+\section{LLM-Driven Browser Agents}
+\twrite{Map the design space: (a) vision-only agents (screenshots in, mouse/keyboard out --- Anthropic Computer Use); (b) DOM-only agents (text-only context, brittle); (c) AX-tree + tool-use agents (brag's category); (d) hybrid. Mention browser-use, OpenAI Operator, and similar.}
+\tref{Anthropic Computer Use --- documentation / blog.}
+\tref{browser-use repository / project page.}
+\tref{Open-Interpreter or analogous agent harnesses.}
+
+\section{Agent Skill Learning and Replay}
+\twrite{Why learning is hard: trajectories are long, costly, and brittle. Survey: Voyager-style skill library, ReAct vs ReWOO planning, MCP as a static tool-binding contract, recipe systems. Contrast: brag's DSM is agent-authored, MCP-shaped, schema-validated, and replayable without an LLM in the navigation loop.}
+\tref{Voyager (Wang et al., 2023) --- skill library paper.}
+\tref{ReAct (Yao et al.) --- reasoning + acting.}
+\tref{Model Context Protocol specification.}
+
+\section{Agent-to-Agent Communication}
+The A2A protocol~\cite{a2a} standardises the wire contract between agents:
+an \texttt{AgentCard} self-description, JSON-RPC task lifecycle methods, an
+SSE stream for progress events, and a bearer-token auth model. brag implements
+this surface end-to-end.
+\twrite{Expand to 2 paragraphs: compare A2A with ad-hoc HTTP, with OpenAI's Assistants API, with MCP. Emphasize what makes A2A suitable for federated agent systems.}
+
+\section{Observability of Agent Systems}
+\twrite{Tracing agent runs is different from tracing services: tool loops, token accounting, browser session lifecycle, replay vs agent path. Survey OpenTelemetry GenAI semantic conventions, LangSmith, Helicone, Phoenix. Position brag-ui's role.}
+\tref{OpenTelemetry semantic conventions for generative AI.}
+\tref{LangSmith / Helicone / Phoenix --- pick a comparable observability product.}
+
+\section{Positioning of brag}
+\twrite{Synthesis: brag combines AX-tree navigation, tool-use agent loop with strict budgets, an agent-authored DSM for deterministic replay, an A2A endpoint, and a dedicated observability plane. Each of these exists in isolation in the literature; their integration into one production-shape system is the contribution.}

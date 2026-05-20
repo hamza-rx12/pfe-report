@@ -1,0 +1,19 @@
+% =============================================================================
+%  TODO markers — categorized by kind. All appear in \listoftodos.
+%
+%  Usage:
+%    \twrite{prose to write}   — yellow, inline (interrupts flow on purpose)
+%    \tfig{figure to add}      — blue, margin
+%    \tref{reference to cite}  — red, margin
+%    \tdata{measurement/value} — green, margin
+%    \trev{review this part}   — orange, inline
+%
+%  Workflow: write a chapter with markers, run `make todos` and `make pdf`,
+%  then knock them down one by one as the data/figures/refs come in.
+% =============================================================================
+
+\newcommand{\twrite}[1]{\todo[color=yellow!60,inline]{\textbf{WRITE:} #1}}
+\newcommand{\tfig}[1]{\todo[color=blue!30]{\textbf{FIG:} #1}}
+\newcommand{\tref}[1]{\todo[color=red!30]{\textbf{REF:} #1}}
+\newcommand{\tdata}[1]{\todo[color=green!30]{\textbf{DATA:} #1}}
+\newcommand{\trev}[1]{\todo[color=orange!50,inline]{\textbf{REVIEW:} #1}}

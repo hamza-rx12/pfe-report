@@ -1,0 +1,36 @@
+\unnumberedchapter{Abstract}
+
+Robotic Process Automation (RPA) is widely deployed across
+enterprise IT to automate repetitive workflows on web and
+desktop applications. At Orange, a UiPath-based estate currently
+orchestrates more than fifty business processes, but exhibits
+structural limits: each robot is bound to a specific physical
+machine with a per-machine certification, infrastructure cost
+grows linearly with workload, and selectors are brittle to UI
+changes.
+
+This work, conducted at \textbf{Neo Tech IT}, presents the
+\textbf{App Layer} of a three-layer migration replacing the
+UiPath stack with autonomous AI agents. The App Layer is a
+containerised, horizontally scalable browser agent that drives
+a real browser via Playwright's accessibility tree, perceiving
+pages through their semantic structure rather than positional
+selectors. The agent operates along two execution paths: an
+LLM-driven tool loop for unknown workflows, and a deterministic
+replay engine fed by agent-authored Domain Skill Manifests for
+known ones. This split yields a five- to tenfold cost reduction
+on repeat workflows while keeping the system adaptive to UI
+drift.
+
+The implementation comprises a Python backend (Starlette,
+\texttt{asyncpg}, NATS JetStream) exposing an Agent-to-Agent
+protocol surface, an operator console built with SvelteKit, and
+three Kubernetes-ready container images. The prototype is
+functional end-to-end against live targets, with structured
+tracing, three-strikes self-healing on skills, and a worker
+fleet registry.
+
+\vspace{1em}
+\noindent\textbf{Keywords:} browser agent, large language models,
+RPA migration, UiPath, Domain Skill Manifest, A2A protocol,
+Playwright, accessibility tree, Python, SvelteKit, Kubernetes.

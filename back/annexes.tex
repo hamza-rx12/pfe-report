@@ -1,0 +1,15 @@
+\appendix
+\chapter{Annexes}
+\label{ch:annexes}
+
+\section{AgentCard Example}
+\twrite{Paste a real AgentCard JSON served by a running brag instance (\texttt{/.well-known/agent-card.json}). Wrap with \texttt{minted\{json\}}.}
+
+\section{Configuration Reference}
+\twrite{Full table of \texttt{BRAG\_*} environment variables --- name, default, role. Source: brag README + \texttt{.env.example}.}
+
+\section{Sample DSM Manifest}
+\twrite{Paste a representative skill JSON --- one with non-trivial derived inputs and step sequence. Wrap with \texttt{minted\{json\}}.}
+
+\section{docker-compose Overview}
+\twrite{Show \texttt{ops/docker-compose.yaml} (truncated to the interesting bits) --- the migrator $\rightarrow$ api+worker ordering via \texttt{depends\_on} conditions is the local equivalent of the Helm pre-install hook discussed in \cref{ch:design}.}

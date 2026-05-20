@@ -1,0 +1,45 @@
+% =============================================================================
+%  Visual style — chapter headings, paragraph spacing, cross-ref names
+% =============================================================================
+
+% Chapter heading style — clean, single block
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}
+  {\chaptertitlename\ \thechapter}
+  {20pt}
+  {\Huge}
+\titlespacing*{\chapter}{0pt}{-30pt}{40pt}
+
+% Paragraphs — no indent, small skip (LaTeX defaults overwrite school's blank-line style)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+% Force justification globally (school rule)
+\justifying
+
+% English names for cleveref since babel main=english already, but be explicit
+\crefname{chapter}{Chapter}{Chapters}
+\Crefname{chapter}{Chapter}{Chapters}
+\crefname{section}{Section}{Sections}
+\Crefname{section}{Section}{Sections}
+\crefname{figure}{Figure}{Figures}
+\Crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{listing}{Listing}{Listings}
+\Crefname{listing}{Listing}{Listings}
+
+% Centered heading for unnumbered front-matter chapters
+% (Abstract, R\'esum\'e, Acknowledgments). Keeps the ToC entry + running head.
+\newcommand{\unnumberedchapter}[1]{%
+  \cleardoublepage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{}%
+  \thispagestyle{plain}%
+  \vspace*{20pt}%
+  \begin{center}
+    {\normalfont\Huge\bfseries #1}
+  \end{center}
+  \vspace{30pt}%
+}

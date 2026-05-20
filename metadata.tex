@@ -1,0 +1,42 @@
+% =============================================================================
+%  Single source of truth for cover-page / metadata fields.
+%  Fill these in once and they propagate everywhere (titlepage, hyperref, ...).
+%
+%  Items still to confirm with you are marked [CONFIRM: ...].
+% =============================================================================
+
+\newcommand{\reporttitle}{From UiPath RPA to Autonomous AI Agents: Design and Implementation of a Containerised Browser Agent for Enterprise Workflow Automation}
+\newcommand{\reportsubtitle}{The App Layer of the migration of Orange's RPA estate, conducted at Neo Tech IT}
+
+\newcommand{\reportauthor}{Alaoui Mhamdi Hamza}
+
+\newcommand{\reportschool}{\'Ecole Nationale des Sciences Appliqu\'ees d'Al-Hoceima (ENSAH)}
+\newcommand{\reportschoolshort}{ENSA Al Hoceima}
+\newcommand{\reportuniversity}{Universit\'e Abdelmalek Essa\^adi}
+\newcommand{\reportfiliere}{Ing\'enierie des Donn\'ees}
+
+\newcommand{\reportcompany}{Neo Tech IT}
+\newcommand{\reportcompanyaddress}{[CONFIRM: Neo Tech IT address]}
+
+\newcommand{\reportsupervisoracademic}{Dr.\ Achraf Boumhidi}
+\newcommand{\reportsupervisorcompany}{Mr.\ Fay\c{c}al Benhayoun}
+
+\newcommand{\reportperiod}{2 February 2026 -- 30 July 2026}
+\newcommand{\reportyear}{2026}
+\newcommand{\reportacademicyear}{2025/2026}
+\newcommand{\reportdefensedate}{[CONFIRM: JJ/MM/2026]}
+
+% Jury members — itemize content. Replace the \item lines once known.
+\newcommand{\reportjury}{%
+  \item Pr.\ [CONFIRM]\
+  \item Pr.\ [CONFIRM]\
+  \item Pr.\ [CONFIRM]\
+}
+
+% Hyperref metadata embedded in the PDF itself
+\hypersetup{
+  pdftitle={\reporttitle},
+  pdfauthor={\reportauthor},
+  pdfsubject={Projet de Fin d'\'Etudes --- ENSAH},
+  pdfkeywords={brag, browser agent, RPA migration, UiPath, LLM, A2A, DSM, accessibility tree, Neo Tech IT, Orange},
+}
