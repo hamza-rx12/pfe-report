@@ -1,10 +1,12 @@
 \chapter{Design}
 \label{ch:design}
 
-This chapter presents brag's design --- the high-level architecture, the two
+\chapterintro{This chapter presents brag's design --- the high-level architecture, the two
 execution paths, the Domain Skill Manifest system, the data model, the A2A
 surface, the deployment topology, and the observability plane provided by
-brag-ui.
+brag-ui.}
+
+\newpage
 
 \section{System Overview}
 \twrite{Narrative tour of the deployed system: brag-api (HTTP and A2A endpoints), brag-worker (JetStream consumer running the browser and the agent loop), Postgres (persisted state), NATS JetStream (task queue and event bus), brag-ui (operator-facing SvelteKit app). 2--3 paragraphs.}
@@ -60,3 +62,12 @@ proxy hides the bearer token from the browser; SSE is proxied through
 \texttt{/api/admin/.../events}.
 \twrite{Expand to 2 paragraphs: list the pages (dashboard with volume/latency, instances, requests/[id] trace detail, send/live task, skills catalogue with import/export), explain the server-load + client polling + SSE proxy data-flow pattern.}
 \tref{Tailwind CSS v4 documentation.}
+
+\section{Conclusion}
+
+\chapterconclusion{This chapter presented the design of brag --- its architecture, execution paths,
+Domain Skill Manifest system, data model, eventing layer, A2A surface,
+deployment topology, and observability plane. The two-path execution model
+(agent loop for unknown workflows, deterministic replay for known ones) is the
+central design decision that balances adaptability with cost efficiency. The
+next chapter details the implementation of this design, package by package.}

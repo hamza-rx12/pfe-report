@@ -44,6 +44,55 @@
   \vspace{30pt}%
 }
 
+% ---- Chapter introduction box -----------------------------------------------
+% Usage: \chapterintro{text} — placed right after \chapter on the title page.
+% Renders a bordered box with a dark accent bar on the left.
+\newtcolorbox{chapterintrobox}{
+  enhanced,
+  colback=gray!5,
+  colframe=gray!50,
+  boxrule=0.4pt,
+  left=12pt,
+  right=12pt,
+  top=10pt,
+  bottom=10pt,
+  arc=2pt,
+  shadow={1pt}{-1pt}{0pt}{black!15},
+  overlay={\draw[gray!70, line width=3pt] ([xshift=1.5pt]frame.north west) -- ([xshift=1.5pt]frame.south west);},
+}
+
+\newcommand{\chapterintro}[1]{%
+  \vspace*{\fill}
+  \begin{chapterintrobox}
+    \itshape #1
+  \end{chapterintrobox}
+  \vspace*{\fill}
+}
+
+% ---- Chapter conclusion box -------------------------------------------------
+% Usage: \chapterconclusion{text} — placed at the end of a chapter.
+% Renders a bordered box with a distinct style.
+\newtcolorbox{chapterconclusionbox}{
+  enhanced,
+  colback=gray!5,
+  colframe=gray!50,
+  boxrule=0.4pt,
+  left=12pt,
+  right=12pt,
+  top=10pt,
+  bottom=10pt,
+  arc=2pt,
+  shadow={1pt}{-1pt}{0pt}{black!15},
+  overlay={\draw[gray!70, line width=3pt] ([xshift=1.5pt]frame.north west) -- ([xshift=1.5pt]frame.south west);},
+}
+
+\newcommand{\chapterconclusion}[1]{%
+  \vspace{\baselineskip}
+  \begin{chapterconclusionbox}
+    #1
+  \end{chapterconclusionbox}
+}
+
 % Smart figure: include the real image if the file exists, otherwise show a
 % labelled placeholder box so the document still compiles and the missing
 % asset is visible. Usage: \smartfigure{path}{width}{caption}{label}

@@ -1,6 +1,13 @@
 \chapter{Results and Analysis}
 \label{ch:results}
 
+\chapterintro{This chapter evaluates the results of the App Layer project against the
+objectives defined in \cref{ch:project}. It presents the delivered solution,
+quantitative and qualitative results, a comparison to the initial objectives,
+known limitations, and suggested improvements.}
+
+\newpage
+
 \section{Delivered Solution}
 \twrite{Recap what shipped, phase by phase: Phase 0 (A2A skeleton, echo skill, JSON logs), Phase 1 (browser pool, AX-tree snapshots), Phase 2 (agent path with budgets + prompt caching), Phase 3 (initial replay, superseded by DSM), Phase 4 (SSE events, bearer auth, browser rotation, trace persistence, Dockerfile). DSM A--D (schema + storage + CLI, replay v2 + intent routing + derived inputs, agent-authored skills via \texttt{propose\_skill}, cutover and export/import). Tie each phase back to an objective from \cref{ch:project}.}
 
@@ -35,3 +42,12 @@
 
 \section{Improvements and Future Work}
 \twrite{Concrete next steps: provider abstraction; richer drift-tolerance heuristics in replay; per-tenant quotas; OpenTelemetry export for cross-tool correlation; broader benchmark suite.}
+
+\section{Conclusion}
+
+\chapterconclusion{This chapter evaluated the results of the App Layer project. The delivered
+solution --- a containerised browser agent with two execution paths, a Domain
+Skill Manifest system, an A2A endpoint, and an observability plane --- meets
+the core objectives defined at the start of the internship. The next chapter
+concludes the report with a synthesis, a personal assessment, and perspectives
+for the project and for the author's career.}

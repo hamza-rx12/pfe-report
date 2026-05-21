@@ -1,8 +1,10 @@
 \chapter{Implementation}
 \label{ch:impl}
 
-This chapter walks through the codebase package by package, calling out the
-key implementation decisions, the libraries chosen, and the trade-offs.
+\chapterintro{This chapter walks through the codebase package by package, calling out the
+key implementation decisions, the libraries chosen, and the trade-offs.}
+
+\newpage
 
 \section{Tooling and Conventions}
 \twrite{Python toolchain: \texttt{uv} for dependency and workspace management, \texttt{ruff} for lint and format, \texttt{import-linter} for layered architecture enforcement, \texttt{pytest} for tests. Configuration baseline (\texttt{pyproject.toml}, \texttt{.importlinter}). 1--2 paragraphs.}
@@ -60,3 +62,12 @@ key implementation decisions, the libraries chosen, and the trade-offs.
 (3) deterministic replay under DOM drift (skill versioning, supersession);
 (4) migration ordering in Kubernetes via the pre-install hook;
 (5) SSE through a SvelteKit server proxy without buffering. Pick the 3--5 most representative.}
+
+\section{Conclusion}
+
+\chapterconclusion{This chapter walked through the implementation of brag, package by package.
+The key choices --- Starlette for the HTTP surface, Playwright for browser
+automation, Anthropic's SDK for the agent loop, NATS JetStream for eventing,
+and SvelteKit for the operator console --- were driven by the need for
+async-first, production-ready components. The next chapter evaluates the
+results against the objectives defined in \cref{ch:project}.}
