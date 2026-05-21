@@ -28,6 +28,7 @@
 % ---- Graphics, colors, captions --------------------------------------------
 \usepackage{graphicx}
 \graphicspath{{assets/figures/}{assets/diagrams/}{assets/logos/}}
+\usepackage{float}        % provides [H] — pin a figure exactly where written
 \usepackage{xcolor}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
@@ -69,8 +70,10 @@
             url=true,
             doi=true]{biblatex}
 
-% ---- Acronyms / glossary ----------------------------------------------------
+% ---- Abbreviations / glossary -----------------------------------------------
 \usepackage[acronym,toc,nopostdot,nonumberlist]{glossaries}
+\usepackage{glossary-longbooktabs}            % booktabs-ruled glossary styles
+\renewcommand*{\glsnamefont}[1]{\textbf{#1}}  % render abbreviations in bold
 \makeglossaries
 
 % ---- Headers / footers ------------------------------------------------------

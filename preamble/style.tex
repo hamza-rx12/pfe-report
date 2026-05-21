@@ -43,3 +43,23 @@
   \end{center}
   \vspace{30pt}%
 }
+
+% Smart figure: include the real image if the file exists, otherwise show a
+% labelled placeholder box so the document still compiles and the missing
+% asset is visible. Usage: \smartfigure{path}{width}{caption}{label}
+\newcommand{\smartfigure}[4]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{%
+      \includegraphics[width=#2]{#1}%
+    }{%
+      \fbox{\parbox[c][4.5cm][c]{#2}{%
+        \centering\footnotesize
+        [\,figure placeholder\,]\\[0.6em]
+        drop the image at\\\texttt{\detokenize{#1}}%
+      }}%
+    }%
+    \caption{#3}%
+    \label{#4}%
+  \end{figure}%
+}
