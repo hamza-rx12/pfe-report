@@ -30,23 +30,61 @@ logo.}{fig:neotechit-logo}
 \section{Key Figures}
 
 A decade after its creation, Neo Tech IT reports the consolidated indicators
-summarised in \cref{tab:neotechit-figures}: more than 40~million in revenue,
+summarised in \cref{fig:neotechit-figures}: more than 40~million in revenue,
 over 150 delivered projects, a portfolio of more than 30 clients, and a team
 exceeding 60 technical experts. Together, these figures describe a company
 that has moved past its early phase into established, steady activity.
 
-\begin{table}[H]
+\begin{figure}[H]
 \centering
-\begin{tabular}{cccc}
-\toprule
-{\Large\bfseries 40\,M+} & {\Large\bfseries 150+}
-  & {\Large\bfseries 30+} & {\Large\bfseries 60+} \\[0.3em]
-Revenue & Projects delivered & Clients & Technical experts \\
-\bottomrule
-\end{tabular}
+\begin{tikzpicture}[
+  box/.style={
+    draw=gray!60,
+    fill=gray!5,
+    rounded corners=4pt,
+    minimum width=3.2cm,
+    minimum height=2.4cm,
+    text centered,
+    line width=0.6pt,
+  },
+]
+
+\node[box] (revenue) at (0,0) {
+  \begin{tabular}{c}
+    {\large\textcolor{gray!50}{$\$$}} \\[2pt]
+    {\fontsize{28}{34}\selectfont\bfseries\textcolor{gray!80!black}{40\,M+}} \\[4pt]
+    {\small\textcolor{gray!60}{Revenue}}
+  \end{tabular}
+};
+
+\node[box] (projects) at (4.2,0) {
+  \begin{tabular}{c}
+    {\large\textcolor{gray!50}{$\triangleright$}} \\[2pt]
+    {\fontsize{28}{34}\selectfont\bfseries\textcolor{gray!80!black}{150+}} \\[4pt]
+    {\small\textcolor{gray!60}{Projects delivered}}
+  \end{tabular}
+};
+
+\node[box] (clients) at (8.4,0) {
+  \begin{tabular}{c}
+    {\large\textcolor{gray!50}{$\diamond$}} \\[2pt]
+    {\fontsize{28}{34}\selectfont\bfseries\textcolor{gray!80!black}{30+}} \\[4pt]
+    {\small\textcolor{gray!60}{Clients}}
+  \end{tabular}
+};
+
+\node[box] (experts) at (12.6,0) {
+  \begin{tabular}{c}
+    {\large\textcolor{gray!50}{$\star$}} \\[2pt]
+    {\fontsize{28}{34}\selectfont\bfseries\textcolor{gray!80!black}{60+}} \\[4pt]
+    {\small\textcolor{gray!60}{Technical experts}}
+  \end{tabular}
+};
+
+\end{tikzpicture}
 \caption{Neo Tech IT at a glance.}
-\label{tab:neotechit-figures}
-\end{table}
+\label{fig:neotechit-figures}
+\end{figure}
 
 \section{Organisation and Structure}
 
