@@ -80,9 +80,11 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\nouppercase{\leftmark}}
-\fancyhead[R]{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\color{black!55}\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\color{black!55}\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{accent}\leaders\hrule height\headrulewidth\hfill}}
 
 % ---- TODOs ------------------------------------------------------------------
 \usepackage[colorinlistoftodos,prependcaption,textsize=footnotesize]{todonotes}

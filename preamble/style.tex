@@ -2,13 +2,77 @@
 %  Visual style — chapter headings, paragraph spacing, cross-ref names
 % =============================================================================
 
-% Chapter heading style — clean, single block
-\titleformat{\chapter}[display]
-  {\normalfont\huge\bfseries}
-  {\chaptertitlename\ \thechapter}
-  {20pt}
-  {\Huge}
-\titlespacing*{\chapter}{0pt}{-30pt}{40pt}
+% =============================================================================
+%  Accent colour
+% =============================================================================
+\definecolor{accent}{HTML}{1F3B5C}      % deep navy slate - headings, rules
+\definecolor{accentsoft}{HTML}{EEF1F6}  % faint tint - panels
+
+% =============================================================================
+%  Chapter headings - "number-led" style:
+%      [ NN ]   CHAPTER
+%               Title
+%      ----------------------------------  (accent rule)
+% =============================================================================
+
+% Zero-padded chapter number (01, 02, ...)
+\newcommand{\chapnum}{\ifnum\value{chapter}<10 0\fi\thechapter}
+
+% The chapter title is captured into a box by the \titleformat before-code,
+% then drawn by the layout macros below. This is necessary because titlesec
+% format arguments forbid \par and \\ directly.
+\newsavebox{\chaptitlebox}
+
+% Layout for a numbered chapter: number square + CHAPTER label + title + rule.
+\newcommand{\chapterheadinglayout}{%
+  \begin{tikzpicture}
+    \node[fill=accent, text=white, minimum size=1.75cm, inner sep=0pt,
+          rounded corners=2pt, anchor=north west,
+          font=\bfseries\fontsize{34}{34}\selectfont] (num) at (0,0) {\chapnum};
+    \node[anchor=west, align=left, inner sep=0pt]
+      at ([xshift=0.62cm]num.east)
+      {{\normalfont\large\bfseries\color{accent}CHAPTER}\\[5pt]%
+       \usebox{\chaptitlebox}};
+    \fill[accent]
+      ([yshift=-13pt]num.south west) rectangle ++(\textwidth,-1.6pt);
+  \end{tikzpicture}%
+}
+
+% Layout for an unnumbered chapter (Introduction, Conclusion): title + rule.
+\newcommand{\chapterheadinglayoutplain}{%
+  \begin{tikzpicture}
+    \node[anchor=north west, inner sep=0pt] (t) at (0,0) {\usebox{\chaptitlebox}};
+    \fill[accent]
+      ([yshift=-13pt]t.south west) rectangle ++(\textwidth,-1.6pt);
+  \end{tikzpicture}%
+}
+
+% Numbered chapter heading
+\titleformat{\chapter}[block]
+  {\normalfont}{}{0pt}
+  {\setbox\chaptitlebox=\hbox\bgroup\Huge\bfseries}
+  [{\egroup\chapterheadinglayout}]
+\titlespacing*{\chapter}{0pt}{10pt}{30pt}
+
+% Unnumbered chapter heading (Introduction, Conclusion)
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont}{}{0pt}
+  {\setbox\chaptitlebox=\hbox\bgroup\Huge\bfseries}
+  [{\egroup\chapterheadinglayoutplain}]
+\titlespacing*{name=\chapter,numberless}{0pt}{10pt}{30pt}
+
+% =============================================================================
+%  Section headings - accent-coloured, tied to the chapter openers
+% =============================================================================
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{accent}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}      {0pt}{1.7em}{0.7em}
+\titlespacing*{\subsection}   {0pt}{1.3em}{0.5em}
+\titlespacing*{\subsubsection}{0pt}{1.0em}{0.4em}
 
 % Paragraphs — no indent, small skip (LaTeX defaults overwrite school's blank-line style)
 \setlength{\parindent}{0pt}
@@ -44,53 +108,26 @@
   \vspace{30pt}%
 }
 
-% ---- Chapter introduction box -----------------------------------------------
-% Usage: \chapterintro{text} — placed right after \chapter on the title page.
-% Renders a bordered box with a dark accent bar on the left.
-\newtcolorbox{chapterintrobox}{
-  enhanced,
-  colback=gray!5,
-  colframe=gray!50,
-  boxrule=0.4pt,
-  left=12pt,
-  right=12pt,
-  top=10pt,
-  bottom=10pt,
-  arc=2pt,
-  shadow={1pt}{-1pt}{0pt}{black!15},
-  overlay={\draw[gray!70, line width=3pt] ([xshift=1.5pt]frame.north west) -- ([xshift=1.5pt]frame.south west);},
-}
-
+% ---- Chapter introduction ---------------------------------------------------
+% Usage: \chapterintro{text} -- placed right after \chapter. Renders the
+% chapter overview as an italic paragraph directly under the chapter rule.
 \newcommand{\chapterintro}[1]{%
-  \vspace*{\fill}
-  \begin{chapterintrobox}
-    \itshape #1
-  \end{chapterintrobox}
-  \vspace*{\fill}
+  {\itshape #1\par}%
 }
 
-% ---- Chapter conclusion box -------------------------------------------------
-% Usage: \chapterconclusion{text} — placed at the end of a chapter.
-% Renders a bordered box with a distinct style.
-\newtcolorbox{chapterconclusionbox}{
-  enhanced,
-  colback=gray!5,
-  colframe=gray!50,
-  boxrule=0.4pt,
-  left=12pt,
-  right=12pt,
-  top=10pt,
-  bottom=10pt,
-  arc=2pt,
-  shadow={1pt}{-1pt}{0pt}{black!15},
-  overlay={\draw[gray!70, line width=3pt] ([xshift=1.5pt]frame.north west) -- ([xshift=1.5pt]frame.south west);},
+% ---- Chapter conclusion -----------------------------------------------------
+% Usage: \chapterconclusion{text} -- placed under the closing "Conclusion"
+% section. Renders a flat panel with an accent bar on the left edge.
+\newtcolorbox{chapterconclusionbox}{%
+  enhanced, breakable,
+  colback=accentsoft, colframe=accentsoft, boxrule=0pt,
+  sharp corners,
+  borderline west={3pt}{0pt}{accent},
+  left=14pt, right=12pt, top=10pt, bottom=10pt,
+  before skip=10pt, after skip=8pt,
 }
-
 \newcommand{\chapterconclusion}[1]{%
-  \vspace{\baselineskip}
-  \begin{chapterconclusionbox}
-    #1
-  \end{chapterconclusionbox}
+  \begin{chapterconclusionbox}#1\end{chapterconclusionbox}%
 }
 
 % Smart figure: include the real image if the file exists, otherwise show a

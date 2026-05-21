@@ -23,7 +23,42 @@
 % \glsaddall forces every defined abbreviation into the list, even those not
 % yet cited with \gls{} in the (still-skeleton) chapters.
 \glsaddall[types={\acronymtype}]
-\printglossary[type=\acronymtype,style=long-booktabs,title={List of Abbreviations}]
+
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+
+\vspace{0.5\baselineskip}
+
+\begin{center}
+\begin{tblr}{
+  width = 0.78\textwidth,
+  colspec = {Q[l,m] X[l,m]},
+  row{1} = {bg=accent, fg=white, font=\bfseries},
+  row{even} = {bg=accentsoft},
+  cell{2-Z}{1} = {font=\bfseries, fg=accent},
+  rowsep = 3.6pt,
+  colsep = 12pt,
+  hline{1,Z} = {0.8pt, accent},
+}
+Abbreviation & Meaning \\
+A2A & Agent-to-Agent \\
+API & Application Programming Interface \\
+ARIA & Accessible Rich Internet Applications \\
+AX-tree & Accessibility Tree \\
+CLI & Command-Line Interface \\
+DOM & Document Object Model \\
+DSM & Domain Skill Manifest \\
+HTTP & HyperText Transfer Protocol \\
+JSON & JavaScript Object Notation \\
+LLM & Large Language Model \\
+MCP & Model Context Protocol \\
+RPA & Robotic Process Automation \\
+SDK & Software Development Kit \\
+SSE & Server-Sent Events \\
+UI & User Interface \\
+VM & Virtual Machine \\
+\end{tblr}
+\end{center}
 \cleardoublepage
 
 \endgroup
