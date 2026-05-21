@@ -1,16 +1,107 @@
 \chapter{Host Company}
 \label{ch:company}
 
+This chapter introduces Neo Tech IT, the company that hosted this
+end-of-studies internship. It presents the company's activity, its key
+figures, its internal organisation, and its client base, before situating the
+App Layer project within that context.
+
 \section{Overview}
-\twrite{\reportcompany{} --- sector of activity, founding year, headcount, geographic footprint, main product lines or services. 1--2 paragraphs.}
 
-\section{History and Milestones}
-\twrite{Short history with 3--5 milestones (founding, key product launches, funding rounds, pivots). A timeline figure works well here.}
-\tfig{Timeline of \reportcompany{} milestones --- TikZ or just a clean table.}
+Neo Tech IT is a Moroccan digital services company --- an \emph{Entreprise de
+Services du Num\'erique} --- founded in 2015 and based in
+Casablanca~\cite{neotechit}. Its core business is information systems
+engineering, which it delivers through two complementary models.
 
-\section{Organisation}
-\twrite{Structure: departments, leadership, decision flow. 1 paragraph + org chart.}
-\tfig{Organigram of \reportcompany{}. Vector format preferred (PDF or TikZ), store under \texttt{assets/diagrams/}.}
+The first is \textbf{skills delegation}: Neo Tech IT places engineers and
+consultants with client organisations, whether on-site, on a fixed-price
+basis, or as freelance contributors. The second is \textbf{software solutions
+integration}, in which the company designs, builds, and delivers projects
+end-to-end. Across both models, Neo Tech IT serves clients of all sizes ---
+from large enterprises to small and medium businesses --- and positions itself
+as a technical advisory partner, committing contractually to the
+confidentiality and continuity of service that its clients require.
 
-\section{Team and Context of the Internship}
-\twrite{The specific team I was embedded in: mission, headcount, tech stack, where the brag project sits in the team's roadmap. This bridges into \cref{ch:project}.}
+\smartfigure{assets/logos/company.png}{0.42\textwidth}{The Neo Tech IT
+logo.}{fig:neotechit-logo}
+
+\section{Key Figures}
+
+A decade after its creation, Neo Tech IT reports the consolidated indicators
+summarised in \cref{tab:neotechit-figures}: more than 40~million in revenue,
+over 150 delivered projects, a portfolio of more than 30 clients, and a team
+exceeding 60 technical experts. Together, these figures describe a company
+that has moved past its early phase into established, steady activity.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{cccc}
+\toprule
+{\Large\bfseries 40\,M+} & {\Large\bfseries 150+}
+  & {\Large\bfseries 30+} & {\Large\bfseries 60+} \\[0.3em]
+Revenue & Projects delivered & Clients & Technical experts \\
+\bottomrule
+\end{tabular}
+\caption{Neo Tech IT at a glance.}
+\label{tab:neotechit-figures}
+\end{table}
+
+\trev{Confirm the unit/currency of the revenue figure with the company --- the
+source material shows ``40M+'' without a stated unit.}
+
+\section{Organisation and Structure}
+
+Neo Tech IT is structured around its general management and three operational
+divisions, or \emph{p\^oles}, shown in \cref{fig:neotechit-org}:
+
+\begin{itemize}[leftmargin=*]
+  \item the \textbf{Consulting division} (\emph{P\^ole Conseil}), which
+        carries advisory engagements and supports clients in their technology
+        decisions;
+  \item the \textbf{Technical division} (\emph{P\^ole Technique}), the
+        company's engineering core, itself split into four units --- DevOps
+        \& Cloud, Artificial Intelligence, Infrastructure \& Networks, and
+        Software Development --- that together span the full delivery stack,
+        from infrastructure to applications;
+  \item the \textbf{Human Resources division} (\emph{P\^ole Ressources
+        Humaines}), which handles recruitment and talent management --- a
+        function of particular weight for a company whose business model
+        includes skills delegation.
+\end{itemize}
+
+The work presented in this report was carried out within the Artificial
+Intelligence unit of the Technical division.
+
+\smartfigure{assets/diagrams/neotechit-org.png}{0.85\textwidth}{Organisational
+chart of Neo Tech IT.}{fig:neotechit-org}
+
+\section{Clients and Partners}
+
+Neo Tech IT works with a client base that spans several of the largest
+organisations operating in Morocco and beyond. Its references cover
+telecommunications (Orange, inwi), banking and insurance (RMA, BNP~Paribas,
+Cr\'edit Agricole du Maroc), large-scale retail (Marjane), industry (OCP,
+Safran), and the wider IT and digital sector (IBM, SQLI, Inetum, Docaposte,
+IDEMIA). \Cref{fig:neotechit-partners} gathers a representative selection of
+these partners.
+
+This breadth is directly relevant to the present work: Orange, the
+telecommunications operator for which the App Layer was developed, is one of
+Neo Tech IT's established clients.
+
+\smartfigure{assets/diagrams/neotechit-partners.png}{0.9\textwidth}{A
+selection of Neo Tech IT's clients and partners.}{fig:neotechit-partners}
+
+\section{Context of the Internship}
+
+The internship documented in this report took place within the Artificial
+Intelligence unit of Neo Tech IT's Technical division, over a period of six
+months, from 2~February to 30~July 2026. It was supervised on the company
+side by Mr.~Fay\c{c}al Benhayoun.
+
+The assignment was framed by an engagement for Orange, as part of a wider
+initiative to replace the client's UiPath-based automation estate with
+autonomous AI agents. Within that initiative, the internship took ownership of
+the App Layer --- the browser-driving execution engine. \Cref{ch:project}
+develops the context, objectives, and specifications of that project in
+detail.
