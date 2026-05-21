@@ -134,8 +134,53 @@ deliver artificial-intelligence solutions for the company's clients, was the
 natural home for a project whose aim was to replace rule-based automation with
 autonomous, AI-driven agents.
 
-\smartfigure{assets/diagrams/neotechit-org.png}{0.85\textwidth}{Organisational
-chart of Neo Tech IT.}{fig:neotechit-org}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={rounded corners=3pt, align=center, inner sep=4pt,
+    line width=0.7pt, minimum height=1.0cm},
+  root/.style={box, draw=accent, fill=accent, text=white,
+    font=\small\bfseries, text width=4.0cm},
+  div/.style={box, draw=accent, fill=accentsoft, text=accent,
+    font=\small\bfseries, text width=3.6cm},
+  unit/.style={box, draw=accent!45, fill=white, text=black,
+    font=\small, text width=2.9cm, minimum height=1.1cm},
+  conn/.style={draw=accent, line width=0.7pt},
+]
+
+% ---- nodes: root, three divisions, four technical units --------------------
+\node[root] (gm)   at ( 0.000,  0.0) {General Management};
+
+\node[div]  (cons) at (-5.400, -2.1) {Consulting\\Division};
+\node[div]  (tech) at ( 0.000, -2.1) {Technical\\Division};
+\node[div]  (hr)   at ( 5.400, -2.1) {Human Resources\\Division};
+
+\node[unit] (devops) at (-5.775, -4.8) {DevOps \& Cloud};
+\node[unit] (ai)     at (-1.925, -4.8) {Artificial Intelligence};
+\node[unit] (infra)  at ( 1.925, -4.8) {Infrastructure \& Networks};
+\node[unit] (sdev)   at ( 5.775, -4.8) {Software Development};
+
+% ---- branch: General Management -> divisions -------------------------------
+\coordinate (busA) at (0,-1.20);
+\draw[conn] (gm.south) -- (busA);
+\draw[conn] (cons.north |- busA) -- (hr.north |- busA);
+\draw[conn] (cons.north) -- (cons.north |- busA);
+\draw[conn] (tech.north) -- (tech.north |- busA);
+\draw[conn] (hr.north)   -- (hr.north |- busA);
+
+% ---- branch: Technical Division -> units -----------------------------------
+\coordinate (busB) at (0,-3.65);
+\draw[conn] (tech.south) -- (busB);
+\draw[conn] (devops.north |- busB) -- (sdev.north |- busB);
+\draw[conn] (devops.north) -- (devops.north |- busB);
+\draw[conn] (ai.north)     -- (ai.north |- busB);
+\draw[conn] (infra.north)  -- (infra.north |- busB);
+\draw[conn] (sdev.north)   -- (sdev.north |- busB);
+
+\end{tikzpicture}
+\caption{Organisational chart of Neo Tech IT.}
+\label{fig:neotechit-org}
+\end{figure}
 
 \section{Clients and Partners}
 
