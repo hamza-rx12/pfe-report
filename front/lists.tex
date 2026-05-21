@@ -20,7 +20,10 @@
 \addcontentsline{toc}{chapter}{List of Tables}
 \cleardoublepage
 
-\printglossary[type=\acronymtype,title={List of Acronyms}]
+% \glsaddall forces every defined abbreviation into the list, even those not
+% yet cited with \gls{} in the (still-skeleton) chapters.
+\glsaddall[types={\acronymtype}]
+\printglossary[type=\acronymtype,style=long-booktabs,title={List of Abbreviations}]
 \cleardoublepage
 
 \endgroup
