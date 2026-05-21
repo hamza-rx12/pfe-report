@@ -2,11 +2,37 @@
 \addcontentsline{toc}{chapter}{Introduction}
 \markboth{Introduction}{}
 
-% ---- General presentation of the stage --------------------------------------
-\twrite{General presentation of the internship: high-level objective, broader context (rise of LLM agents, browser as the universal interface), host company (\reportcompany{}), and duration (\reportperiod{}). 2--3 paragraphs.}
+Enterprises run on a great deal of repetitive software work. For the past
+decade the dominant answer has been \gls{rpa}: software ``robots'' that drive
+the user interface of existing applications the way a human would, in an
+outside-in manner that needs no change to those systems~\cite{vanderaalst2018rpa}.
+Yet RPA scripts are rule-based, every action pinned to a positional selector
+--- so they break when an interface changes and scale only by adding machines.
+\Glspl{llm} that interleave reasoning and action~\cite{yao2023react} now make
+an adaptive alternative viable: an agent that perceives an interface by its
+meaning rather than its coordinates.
 
-% ---- Role during the internship --------------------------------------------
-\twrite{Describe my role during the internship --- what I owned end-to-end (e.g. agent loop, DSM, UI), what I collaborated on, what I learned. 1 paragraph.}
+This end-of-studies project sits at that transition. It was carried out at
+\textbf{Neo Tech IT}, a digital services company, on an engagement for its
+client \textbf{Orange}, a major telecommunications operator. Orange runs more
+than fifty business processes on UiPath, and with them the full structural
+ceiling of RPA: each robot is bound to a specific machine and certification,
+scaling out means multiplying machines, and a single outage halts every
+process pinned to it.
 
-% ---- Tour of the report -----------------------------------------------------
-\twrite{Brief tour of the report. Reference \cref{ch:company,ch:project,ch:soa,ch:design,ch:impl,ch:results} so the reader has a roadmap. 1 paragraph.}
+Neo Tech IT's response is a migration that replaces UiPath with autonomous AI
+agents across three layers --- a \emph{Business Layer} for error-handling
+emails, an \emph{App Layer} that takes over UiPath as the browser-driving
+execution engine, and an \emph{OS Layer} for system-level remediation. This
+report covers the \textbf{App Layer}, owned end-to-end by the author:
+\emph{brag}, a containerised, horizontally scalable browser agent that drives a
+real browser through its accessibility tree. The work also includes a
+deterministic replay mechanism built on a purpose-designed artifact, the
+\gls{dsm}, an \gls{a2a} protocol surface, and an observability console. The
+internship ran six months, from 2~February to 30~July 2026.
+
+The report then presents Neo Tech IT (\cref{ch:company}); the project context,
+objectives, and planning (\cref{ch:project}); the state of the art
+(\cref{ch:soa}); the design and implementation of the App Layer
+(\cref{ch:design} and~\cref{ch:impl}); and an analysis of the results against
+the initial objectives (\cref{ch:results}), before concluding.
